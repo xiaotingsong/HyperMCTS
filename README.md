@@ -138,7 +138,3 @@ Use `--sample-id ID` or `--limit N` in place of `--all` to select a subset. The 
 
 - **Shopping** uses an LLM judge during search. Final evaluation compares product IDs and coupon quantities against the reference. The match score pools matched and expected counts across cases. A case passes when every expected item matches.
 - **Travel** converts the itinerary to JSON and checks it against the case databases and constraints. The composite score averages the commonsense and personalized scores. A case passes when both equal one. Final evaluation performs a fresh conversion, so its score can differ from the search reward.
-
-## Implementation scope
-
-This release uses the hypergraph during HyperUCT selection. Expansion and rollout receive only the task state. The earlier Shopping implementation also used hypergraph-derived prompt hints and rollout branch scores. This release omits both, backs up the full selected path and retains feedback after hyperedge merges. Travel uses adapted prompts and database tools. These differences can affect trajectories and scores when comparing with earlier experiments.
